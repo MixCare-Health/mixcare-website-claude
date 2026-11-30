@@ -75,14 +75,45 @@ const components: PortableTextComponents = {
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     tableBlock: ({ value }: { value: any }) => <TableBlock value={value} />,
 
-    // Raw HTML embed — renders whatever HTML the editor pasted
+    // Raw HTML embed — renders whatever HTML the editor pasted.
+    // Headings, paragraphs, lists and images inside the HTML get the same
+    // styles as rich text, so full articles pasted as HTML (e.g. from Arvow)
+    // look identical to articles written in the rich text editor.
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     htmlEmbed: ({ value }: { value: any }) => {
       if (!value?.html) return null;
+      const embedClassName =
+        "overflow-x-auto " +
+        // Tables and links (unchanged)
+        "[&_table]:w-full [&_table]:border-collapse [&_td]:border [&_td]:border-slate-200 [&_td]:px-3 [&_td]:py-2 [&_th]:border [&_th]:border-slate-200 [&_th]:px-3 [&_th]:py-2 [&_th]:bg-slate-100 [&_th]:font-bold [&_th]:text-xs [&_th]:uppercase [&_th]:tracking-wide [&_th]:text-slate-600 [&_tr:nth-child(even)]:bg-slate-50 [&_a]:text-teal-700 [&_a]:underline " +
+        // Headings: match block.h2 / block.h3 / block.h4
+        "[&_h2]:text-xl [&_h2]:font-extrabold [&_h2]:text-slate-900 [&_h2]:mt-8 [&_h2]:mb-3 [&_h2]:leading-snug " +
+        "[&_h3]:text-lg [&_h3]:font-bold [&_h3]:text-slate-900 [&_h3]:mt-6 [&_h3]:mb-2 [&_h3]:leading-snug " +
+        "[&_h4]:text-base [&_h4]:font-bold [&_h4]:text-slate-800 [&_h4]:mt-4 [&_h4]:mb-1 " +
+        // Paragraphs and lists: match block.normal / list / listItem
+        "[&_p]:text-slate-600 [&_p]:leading-relaxed [&_p]:mb-3 " +
+        "[&_ul]:list-disc [&_ul]:pl-5 [&_ul]:space-y-1 [&_ul]:mb-3 [&_ul]:text-slate-600 " +
+        "[&_ol]:list-decimal [&_ol]:pl-5 [&_ol]:space-y-1 [&_ol]:mb-3 [&_ol]:text-slate-600 " +
+        "[&_li]:leading-relaxed";
+
+      // A full article (contains headings) renders without the outer
+      // <figure> wrapper, which would add an extra gap at the top.
+      const isFullArticle = /<h[23][\s>]/i.test(value.html);
+      if (isFullArticle) {
+        return (
+          <div
+            // Full articles also get table spacing and image styles matching
+            // the inline image renderer (kept off small embeds such as logos).
+            className={`${embedClassName} [&_table]:my-6 [&_figure]:my-6 [&_img]:rounded-xl [&_img]:w-full [&_img]:object-cover`}
+            dangerouslySetInnerHTML={{ __html: value.html }}
+          />
+        );
+      }
+
       return (
         <figure className="my-6">
           <div
-            className="overflow-x-auto [&_table]:w-full [&_table]:border-collapse [&_td]:border [&_td]:border-slate-200 [&_td]:px-3 [&_td]:py-2 [&_th]:border [&_th]:border-slate-200 [&_th]:px-3 [&_th]:py-2 [&_th]:bg-slate-100 [&_th]:font-bold [&_th]:text-xs [&_th]:uppercase [&_th]:tracking-wide [&_th]:text-slate-600 [&_tr:nth-child(even)]:bg-slate-50 [&_a]:text-teal-700 [&_a]:underline"
+            className={embedClassName}
             dangerouslySetInnerHTML={{ __html: value.html }}
           />
           {value.caption && (
