@@ -34,6 +34,7 @@ export async function generateMetadata(): Promise<Metadata> {
     ],
     alternates: { canonical, languages },
     openGraph: {
+      type: "website",
       title: meta.title,
       description: meta.description,
       url: canonical,

@@ -92,7 +92,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 // BCP 47 language tags for <html lang>: the zh-hk site is Traditional Chinese for Hong Kong
-const HTML_LANG: Record<string, string> = { en: "en", "zh-TW": "zh-HK", "zh-CN": "zh-CN" };
+const HTML_LANG: Record<string, string> = { en: "en", "zh-TW": "zh-HK", "zh-CN": "zh-Hans" }; // matches the hreflang codes in seo.ts
 
 export default async function RootLayout({
   children,

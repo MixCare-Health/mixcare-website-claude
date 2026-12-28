@@ -26,6 +26,7 @@ const baseMetadata: Metadata = {
   ],
   alternates: { canonical, languages },
   openGraph: {
+    type: "website",
     title: `Events | ${SITE_NAME}`,
     description: "MixCare Health events — conferences, webinars, and industry networking.",
     url: canonical,

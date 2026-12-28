@@ -15,6 +15,7 @@ const baseMetadata: Metadata = {
   ],
   alternates: { canonical, languages },
   openGraph: {
+    type: "website",
     title: `Get a Demo — See MixCare in Action | ${SITE_NAME}`,
     description:
       "Book a personalised demo of MixCare Health. Self-funded outpatient, FSA wallets, wellness marketplace, and more.",

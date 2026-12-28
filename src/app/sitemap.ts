@@ -2,8 +2,11 @@ import type { MetadataRoute } from "next";
 import { SITE_URL, LOCALE_PREFIXES, buildAlternates } from "@/lib/seo";
 import { sanityClient, isSanityConfigured } from "@/lib/sanity";
 
-// Rebuild the sitemap at most once an hour so new Sanity content appears quickly.
-export const revalidate = 3600;
+// Build the sitemap on request and cache the Sanity data for at most an hour,
+// so new articles appear quickly. (The static route-level revalidate alone left
+// the live sitemap stuck on the 30 November Sanity data.)
+export const dynamic = "force-dynamic";
+const SANITY_FETCH_OPTIONS = { next: { revalidate: 3600 } };
 
 /** Static pages (without locale prefix). All three language versions exist in code. */
 const PAGES = [
@@ -68,11 +71,13 @@ const articlesQuery = `
 `;
 
 // Other content types: their detail pages are English-canonical, so list the /en URL only.
+// Items that redirect to another site (externalUrl, or an event with only a
+// registration link) are left out, because sitemaps should list final URLs only.
 const otherDocsQuery = `{
-  "caseStudies":  *[_type == "caseStudy"  && defined(slug.current)] { "slug": slug.current, "updatedAt": _updatedAt },
-  "whitepapers":  *[_type == "whitepaper" && defined(slug.current)] { "slug": slug.current, "updatedAt": _updatedAt },
+  "caseStudies":  *[_type == "caseStudy"  && defined(slug.current) && !defined(externalUrl)] { "slug": slug.current, "updatedAt": _updatedAt },
+  "whitepapers":  *[_type == "whitepaper" && defined(slug.current) && !defined(externalUrl)] { "slug": slug.current, "updatedAt": _updatedAt },
   "press":        *[_type == "pressItem"  && defined(slug.current)] { "slug": slug.current, "updatedAt": _updatedAt },
-  "events":       *[_type == "eventItem"  && defined(slug.current)] { "slug": slug.current, "updatedAt": _updatedAt },
+  "events":       *[_type == "eventItem"  && defined(slug.current) && !(defined(registrationUrl) && count(coalesce(sections, [])) == 0)] { "slug": slug.current, "updatedAt": _updatedAt },
 }`;
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
@@ -95,8 +100,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   try {
     const [articles, other] = await Promise.all([
-      sanityClient.fetch<ArticleRow[]>(articlesQuery),
-      sanityClient.fetch<Record<string, DocRow[]>>(otherDocsQuery),
+      sanityClient.fetch<ArticleRow[]>(articlesQuery, {}, SANITY_FETCH_OPTIONS),
+      sanityClient.fetch<Record<string, DocRow[]>>(otherDocsQuery, {}, SANITY_FETCH_OPTIONS),
     ]);
 
     for (const a of articles) {

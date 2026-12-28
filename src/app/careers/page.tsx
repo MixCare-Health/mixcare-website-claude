@@ -22,6 +22,7 @@ const baseMetadata: Metadata = {
   ],
   alternates: { canonical, languages },
   openGraph: {
+    type: "website",
     title: `Careers | ${SITE_NAME}`,
     description: "Join MixCare Health — building the next generation of AI-powered health benefits across Asia-Pacific.",
     url: canonical,

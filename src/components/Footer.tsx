@@ -20,6 +20,9 @@ const P = "#10AF97";
 const COMING_SOON_HREFS = new Set([
   "/platform/flexible-benefits",
   "/platform/wellness-hub",
+  // No FAQ page exists yet; the Site Settings link pointed to a 404 on every page.
+  "/resources/faq",
+  "/resources#faq",
 ]);
 
 const socialLinks = [

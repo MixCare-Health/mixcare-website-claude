@@ -27,6 +27,7 @@ const baseMetadata: Metadata = {
   ],
   alternates: buildAlternates("/get-a-demo"),
   openGraph: {
+    type: "website",
     title: `Get a Demo — ${SITE_NAME}`,
     description:
       "See MixCare Health's AI-powered employee benefits platform in action. Book a personalised demo for your organisation.",

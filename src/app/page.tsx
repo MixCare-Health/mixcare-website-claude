@@ -47,6 +47,7 @@ export async function generateMetadata(): Promise<Metadata> {
     ],
     alternates: { canonical, languages },
     openGraph: {
+      type: "website",
       title,
       description:
         "Transform employee health benefits with MixCare. Self-funded outpatient, FSA wallets, wellness marketplace, and more — for insurers, enterprises, and SMBs across Asia-Pacific.",
