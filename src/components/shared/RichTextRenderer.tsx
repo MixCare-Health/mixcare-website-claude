@@ -4,6 +4,19 @@ import { urlFor } from "@/sanity/lib/image";
 // ── Types ─────────────────────────────────────────────────────────────────────
 // Portable Text can be an array of blocks (new rich text) or a plain string
 // (legacy data before the migration). Both are handled gracefully.
+
+/** Remove document-level tags from pasted HTML and turn <h1> into <h2>. */
+function cleanEmbeddedHtml(raw: string): string {
+  return raw
+    .replace(/<!doctype[^>]*>/gi, "")
+    .replace(/<head[\s>][\s\S]*?<\/head>/gi, "")
+    .replace(/<\/?(html|body)(\s[^>]*)?>/gi, "")
+    .replace(/<title[\s>][\s\S]*?<\/title>/gi, "")
+    .replace(/<meta\b[^>]*>/gi, "")
+    .replace(/<h1(\s[^>]*)?>/gi, "<h2$1>")
+    .replace(/<\/h1>/gi, "</h2>");
+}
+
 export type RichBody = Array<Record<string, unknown>> | string | null | undefined;
 
 // ── Table block renderer ──────────────────────────────────────────────────────
@@ -82,6 +95,10 @@ const components: PortableTextComponents = {
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     htmlEmbed: ({ value }: { value: any }) => {
       if (!value?.html) return null;
+      // Pasted HTML is sometimes a whole document (an email or page export).
+      // Strip the document wrapper and demote <h1>, so the page keeps a single
+      // <title>, meta description and H1 (the article title).
+      const html = cleanEmbeddedHtml(value.html);
       const embedClassName =
         "overflow-x-auto " +
         // Tables and links (unchanged)
@@ -98,14 +115,14 @@ const components: PortableTextComponents = {
 
       // A full article (contains headings) renders without the outer
       // <figure> wrapper, which would add an extra gap at the top.
-      const isFullArticle = /<h[23][\s>]/i.test(value.html);
+      const isFullArticle = /<h[23][\s>]/i.test(html);
       if (isFullArticle) {
         return (
           <div
             // Full articles also get table spacing and image styles matching
             // the inline image renderer (kept off small embeds such as logos).
             className={`${embedClassName} [&_table]:my-6 [&_figure]:my-6 [&_img]:rounded-xl [&_img]:w-full [&_img]:object-cover`}
-            dangerouslySetInnerHTML={{ __html: value.html }}
+            dangerouslySetInnerHTML={{ __html: html }}
           />
         );
       }
@@ -114,7 +131,7 @@ const components: PortableTextComponents = {
         <figure className="my-6">
           <div
             className={embedClassName}
-            dangerouslySetInnerHTML={{ __html: value.html }}
+            dangerouslySetInnerHTML={{ __html: html }}
           />
           {value.caption && (
             <figcaption className="text-center text-xs text-slate-400 mt-2 italic">

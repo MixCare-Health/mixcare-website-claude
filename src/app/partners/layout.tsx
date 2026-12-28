@@ -15,6 +15,7 @@ const baseMetadata: Metadata = {
   ],
   alternates: { canonical, languages },
   openGraph: {
+    type: "website",
     title: `Partner with MixCare | ${SITE_NAME}`,
     description:
       "Brokers: deliver digital health benefits. Providers: join our 3,000+ service network across Asia-Pacific.",

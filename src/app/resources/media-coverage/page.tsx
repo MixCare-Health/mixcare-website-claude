@@ -26,6 +26,7 @@ const baseMetadata: Metadata = {
   ],
   alternates: { canonical, languages },
   openGraph: {
+    type: "website",
     title: `媒體報道 | ${SITE_NAME}`,
     description: "MixCare Health in the news — press coverage, interviews, and awards.",
     url: canonical,

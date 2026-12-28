@@ -30,6 +30,7 @@ const baseMetadata: Metadata = {
   ],
   alternates: buildAlternates("/partners"),
   openGraph: {
+    type: "website",
     title: `Become a Partner — ${SITE_NAME}`,
     description:
       "Join the MixCare Health partner network. Offer clients AI-powered employee benefits as a broker or healthcare provider across Asia-Pacific.",

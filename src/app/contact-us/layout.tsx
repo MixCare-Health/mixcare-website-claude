@@ -14,6 +14,7 @@ const baseMetadata: Metadata = {
   ],
   alternates: { canonical, languages },
   openGraph: {
+    type: "website",
     title: `Contact Us | ${SITE_NAME}`,
     description: "Get in touch with MixCare Health — offices in Hong Kong and Singapore.",
     url: canonical,

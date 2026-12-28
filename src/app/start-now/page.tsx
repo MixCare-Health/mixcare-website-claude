@@ -31,6 +31,7 @@ const baseMetadata: Metadata = {
   ],
   alternates: buildAlternates("/start-now"),
   openGraph: {
+    type: "website",
     title: `Start Now — ${SITE_NAME}`,
     description:
       "Launch your employee benefits plan with MixCare Health. Set up digital health wallets and wellness services for your team in minutes.",

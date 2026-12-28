@@ -15,6 +15,7 @@ const baseMetadata: Metadata = {
   ],
   alternates: { canonical, languages },
   openGraph: {
+    type: "website",
     title: `Start Now — Flexible Benefits Pricing for SMBs | ${SITE_NAME}`,
     description:
       "Transparent pricing for SMBs. FSA wallets, wellness marketplace, and outpatient benefits. No setup fee.",

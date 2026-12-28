@@ -23,6 +23,7 @@ const baseMetadata: Metadata = {
   ],
   alternates: { canonical, languages },
   openGraph: {
+    type: "website",
     title: `About Us — MixCare Health | ${SITE_NAME}`,
     description:
       "Next generation of wellness — AI-powered, flexible, and human-first health benefits across Asia-Pacific.",

@@ -28,6 +28,7 @@ const baseMetadata: Metadata = {
   ],
   alternates: { canonical, languages },
   openGraph: {
+    type: "website",
     title: `Security & Compliance — Trust Centre | ${SITE_NAME}`,
     description:
       "ISO 27001 certified. PDPO and GDPR compliant. Enterprise-grade security for your employee health data.",
